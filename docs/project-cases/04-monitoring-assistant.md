@@ -127,6 +127,36 @@ fatigue. Human approval tăng latency nhưng giảm blast radius. AI có thể g
 gian đọc timeline, nhưng correctness của mitigation vẫn thuộc code, policy và
 operator.
 
+## 12. API contract và Laravel boundary
+
+```text
+POST /ingest/alerts
+GET  /incidents/{incident}
+POST /incidents/{incident}/acknowledge
+POST /incidents/{incident}/proposals
+POST /proposals/{proposal}/approve
+POST /proposals/{proposal}/execute
+```
+
+Ingest phải xác thực source, dedupe theo source event id và redaction trước khi
+ghi/index. Trong Laravel, Controller chỉ làm transport; normalizer, fingerprint
+policy, Incident aggregate và ActionPolicy nằm ở use case riêng. Approval và
+execute là hai command khác nhau: executor phải re-check quyền, expiry, arguments
+hash và current service state, không tin approval cũ một cách mù.
+
+Action mutation cần idempotency key, timeout và audit trước/sau. Nếu process crash
+sau khi provider đã nhận lệnh, trạng thái phải là `unknown` và có reconcile adapter;
+không retry restart/rollback vô hạn chỉ vì HTTP request không nhận response.
+
+## 13. Definition of done và hard mode
+
+Phải có ingest contract test, redaction test trước mọi sink, grouping regression,
+permission-negative test, approval expiry test, executor idempotency test, DLQ
+replay runbook và MTTA/MTTR dashboard. Hard mode: alert storm 100 lần/phút,
+Chat/email đồng thời down, event đến trễ sau khi incident đã resolved, hoặc log
+chứa prompt injection yêu cầu xóa evidence. Hệ thống vẫn phải giữ evidence, giới
+hạn notification và không biến AI thành policy engine.
+
 ## Câu hỏi interview
 
 - Fingerprint nào ổn định qua deploy nhưng không gộp hai root cause?

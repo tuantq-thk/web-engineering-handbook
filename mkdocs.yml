@@ -179,15 +179,29 @@ nav:
   - 🤖 AI engineering:
       - AI trong web system: 10-ai-engineering.md
   - 🧩 Project cases:
-      - Cách phân tích project: project-cases/00-case-method.md
-      - Order & payment: project-cases/01-order-payment.md
-      - CSV import: project-cases/02-csv-import.md
-      - Knowledge base & AI search: project-cases/03-knowledge-ai-search.md
-      - Monitoring assistant: project-cases/04-monitoring-assistant.md
-      - Task management: project-cases/05-task-management.md
-      - Notification platform: project-cases/06-notification-platform.md
-      - URL shortener: project-cases/07-url-shortener.md
-      - Multi-tenant API: project-cases/08-multi-tenant-api.md
+      - 🧭 Cách phân tích case: project-cases/00-case-method.md
+      - 💳 Commerce & data:
+          - Order & payment: project-cases/01-order-payment.md
+          - CSV import: project-cases/02-csv-import.md
+          - Task management: project-cases/05-task-management.md
+          - Multi-tenant API: project-cases/08-multi-tenant-api.md
+          - Inventory & reservation: project-cases/09-inventory-reservation.md
+          - Subscription billing: project-cases/10-subscription-billing.md
+          - Ledger & payout: project-cases/16-ledger-payout.md
+      - 🤖 AI & operations:
+          - Knowledge base & AI search: project-cases/03-knowledge-ai-search.md
+          - Monitoring assistant: project-cases/04-monitoring-assistant.md
+      - 🏗️ Platform & delivery:
+          - File & media pipeline: project-cases/11-file-media-pipeline.md
+          - Realtime feed & search: project-cases/12-realtime-feed-search.md
+          - Legacy modernization: project-cases/13-legacy-modernization.md
+          - High-throughput API: project-cases/14-high-throughput-api.md
+          - Workflow orchestration: project-cases/15-workflow-orchestration.md
+          - Audit & data lifecycle: project-cases/17-audit-compliance-data-lifecycle.md
+      - 📡 Communication & platform:
+          - Notification platform: project-cases/06-notification-platform.md
+          - URL shortener: project-cases/07-url-shortener.md
+          - Chat & collaboration: project-cases/18-chat-collaboration.md
   - 💬 Interview:
       - 📏 Tiêu chuẩn interview: interview/00-interview-standards.md
       - 👤 Behavioral:

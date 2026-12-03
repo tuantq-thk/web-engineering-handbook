@@ -53,3 +53,48 @@ Shared table cần code review, default scope và database constraint/process gu
 nghiêm hơn. Tách database giảm blast radius nhưng khiến cross-tenant reporting,
 migration và observability khó hơn. Không gọi isolation là “đã xong” nếu chỉ có
 middleware mà background job và cache chưa có cùng boundary.
+
+## API contract và implementation boundary
+
+```text
+GET  /api/v1/tenants/{tenant}/projects
+POST /api/v1/projects
+GET  /api/v1/projects/{project}
+POST /api/v1/exports
+```
+
+Server resolve actor → membership → tenant context; route parameter chỉ là candidate để kiểm tra,
+không phải authority. Form Request validate; Policy/use case authorize; repository/query luôn có
+tenant scope; Resource không expose cross-tenant relation. Job/export/cache key đều mang tenant
+context và re-check membership khi chạy.
+
+## Noisy neighbor và quota
+
+Tách quota theo tenant/actor cho request, export rows, storage, queue concurrency và DB workload.
+Tenant lớn không được chiếm hết shared pool; dùng priority/weighted queue, per-tenant rate limit,
+chunk export và circuit/load-shedding khi quota vượt. Theo dõi top tenant theo CPU, lock wait,
+queue age, storage và error rate.
+
+## Provisioning, deletion và lifecycle
+
+Provision tenant cần state machine `pending → provisioning → active` hoặc `failed/retryable`; không
+cấp quyền một phần khi schema/seed/index chưa sẵn sàng. Deletion cần retention/legal hold, revoke
+token, stop job, purge/cache/object policy và audit. Tenant suspend phải ảnh hưởng command, export,
+webhook và worker, không chỉ middleware HTTP.
+
+## Definition of done
+
+Cần có tenant isolation integration test, cache/job/export negative test, support-operator audit,
+quota/load test với noisy tenant, migration compatibility, provisioning retry và deletion/recovery
+runbook. “Có `tenant_id` trong bảng” chưa đủ nếu một access path không enforce scope.
+
+## Hard mode và rollout
+
+Khi tenant lớn chiếm DB pool, rate limit riêng chưa đủ: cần budget connection,
+queue concurrency, export rows và lock time. Khi chuyển shared table sang schema
+per-tenant, dùng dual-compatible repository, backfill/checksum và canary một tenant;
+không đổi isolation strategy trong một migration không rollback được.
+
+Tenant suspend/revoke phải kiểm tra HTTP, queue, webhook, signed URL, cache và
+search. Dashboard cần top tenant theo CPU, lock wait, storage, queue age và denied
+requests để operator thấy blast radius trước khi toàn hệ thống suy giảm.

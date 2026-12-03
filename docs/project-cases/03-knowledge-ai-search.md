@@ -128,6 +128,36 @@ Pre-filter permission tăng chi phí query và có thể giảm recall; đó là
 nhưng tăng index và prompt overhead. Chọn chunk strategy theo tài liệu, citation
 quality và measured retrieval, không theo một con số token cố định.
 
+## 11. API contract và Laravel boundary
+
+```text
+POST /workspaces/{workspace}/documents
+POST /documents/{document}/versions
+POST /document-versions/{version}/publish
+POST /search/answers
+GET  /documents/{document}/citations/{version}
+```
+
+Trong Laravel, Form Request chỉ validate shape và file metadata; Policy/use case
+quyết định actor có được upload, publish hay đọc version hay không. Query retrieval
+phải nhận `ActorContext` đã resolve từ server, không nhận ACL do client hoặc model
+gửi lên. Job parse/embed phải chứa `document_version_id`, tenant và policy version;
+worker re-check trạng thái `published` trước khi tạo projection.
+
+Transaction chỉ ghi document/version/outbox. Không gọi embedding provider trong
+transaction. Publish chỉ thành công khi index projection đã sẵn sàng hoặc trạng
+thái công khai nói rõ `published_but_indexing`; tuyệt đối không để UI tưởng rằng
+version mới đã searchable khi index còn là version cũ.
+
+## 12. Definition of done và hard mode
+
+Case chỉ hoàn tất khi có permission-negative test, revoke-latency SLO, golden set
+được version hóa, citation oracle, prompt-injection fixtures, fallback khi vector
+store down và runbook re-index. Hard mode: ACL đổi giữa retrieval và generation,
+vector index trả chunk cũ sau revoke, hoặc model provider timeout sau khi đã tính
+token. Thiết kế phải fail closed với dữ liệu nhạy cảm và trả kết quả search có
+nguồn nếu generation không sẵn sàng.
+
 ## Câu hỏi interview
 
 - Vì sao không retrieve toàn bộ rồi để model tự bỏ qua dữ liệu cấm?

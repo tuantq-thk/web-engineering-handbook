@@ -154,6 +154,27 @@ payment/fulfillment thành service khi cần ownership hoặc scale độc lập
 observability. Đổi lại eventual consistency, network timeout, contract versioning
 và operational cost sẽ tăng.
 
+## 12. API contract và Laravel boundary
+
+```text
+POST /orders
+GET  /orders/{order}
+POST /orders/{order}/cancel
+POST /payments/{payment}/refunds
+POST /webhooks/{provider}
+```
+
+Form Request validate shape; Policy kiểm tra owner/operator; use case quyết định
+price snapshot, inventory và idempotency. Controller không gọi provider trực tiếp
+trong transaction. `DB::transaction` chỉ bao quanh local state; outbox dispatch
+after-commit. Webhook xác minh raw body/signature trước khi parse business payload
+và trả response nhanh sau khi ghi event durable.
+
+Hard mode: capture thành công nhưng worker chết trước khi ghi `paid`, webhook đến
+trước create response, hoặc refund provider trả timeout. Local state phải chuyển
+`unknown`, giữ provider reference và để reconciliation kết luận; không đánh đồng
+timeout với failure.
+
 ## Câu hỏi interview
 
 - Vì sao không giữ transaction mở trong lúc gọi provider?

@@ -127,6 +127,30 @@ Transaction toàn file dễ hiểu nhưng không phù hợp file lớn và lock 
 business policy: import financial cần staging + approval; import analytics có thể
 chấp nhận rejected rows và partial success.
 
+## 11. API contract và Laravel boundary
+
+```text
+POST /imports                 (metadata + upload reference)
+GET  /imports/{import}
+GET  /imports/{import}/errors?cursor=
+POST /imports/{import}/cancel
+```
+
+Request chỉ tạo import và dispatch job sau khi object storage upload/scan đã xác
+nhận. Form Request kiểm tra schema selection; Policy scope tenant/file; service
+không nhận path tùy ý từ client. Job payload chứa `import_id`, schema version và
+batch id; worker mở stream bằng storage abstraction, không serialize UploadedFile
+hoặc cả row list vào queue.
+
+Cancel là state transition có race với worker: worker phải kiểm tra cancellation
+trước mỗi batch và transaction không được commit batch mới sau khi import đã
+terminal. Nếu cancel không thể rollback partial rows, API phải nói rõ partial
+result và cung cấp cleanup/replay policy.
+
+Hard mode: file 10 GB, một batch poison, storage callback mất sau upload, schema
+đổi giữa hai retry. Design phải giữ memory bounded, retry hữu hạn và report được
+exact source row/error code.
+
 ## Câu hỏi interview
 
 - Làm sao chứng minh memory không tăng theo tổng số dòng?
