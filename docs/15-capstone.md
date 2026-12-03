@@ -26,3 +26,19 @@ Health check, structured log, metrics, migration plan, AI assistant có permissi
 - Có trade-off document.
 - Có README và demo interview 30 phút.
 
+## Artifact bắt buộc
+
+- decision record gồm assumptions, invariant và trade-off;
+- schema/seed có constraint thật, không chỉ validation ở application;
+- test matrix gồm happy path, duplicate, unauthorized, timeout, retry và concurrency;
+- dashboard hoặc sample log có request id, latency, error và queue lag;
+- runbook deploy, rollback, migration và incident;
+- demo ghi rõ phần nào đã chạy thật, phần nào mới là thiết kế.
+
+## Tiêu chí đánh giá
+
+Chấm theo correctness trước, sau đó reliability, security, operability và
+communication. Một hệ thống có nhiều service nhưng không chứng minh được
+invariant, retry và rollback sẽ thấp điểm hơn một modular monolith nhỏ nhưng có
+evidence rõ ràng.
+

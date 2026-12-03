@@ -23,3 +23,20 @@
 19. Payment webhook trùng xử lý ra sao?
 20. CSV import một triệu dòng thiết kế thế nào?
 
+## Cách luyện mỗi câu
+
+Trả lời trong 3 phút theo nhịp: assumption → invariant → design → failure →
+verification. Trong 2 phút tiếp theo, tự phản biện một edge case và nêu trade-off.
+
+## Rubric tự chấm
+
+| Tiêu chí | 0 điểm | 1 điểm | 2 điểm |
+|---|---|---|---|
+| Correctness | chỉ happy path | nêu một failure | bảo vệ invariant và race |
+| Depth | gọi tên công nghệ | giải thích flow | nói boundary, trade-off |
+| Evidence | ý kiến chung | có test đề xuất | có metric/oracle cụ thể |
+| Communication | lan man | có cấu trúc | chốt assumption và giới hạn |
+
+Một câu đạt tối thiểu 6/8 khi người nghe có thể implement test hoặc đặt câu hỏi
+tiếp theo mà không phải đoán contract.
+
