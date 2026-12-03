@@ -65,11 +65,19 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.magiclink
   - pymdownx.smartsymbols
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.tasklist
   - pymdownx.tilde
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid.js
 
 extra:
   social:
@@ -180,10 +188,42 @@ nav:
       - Notification platform: project-cases/06-notification-platform.md
       - URL shortener: project-cases/07-url-shortener.md
       - Multi-tenant API: project-cases/08-multi-tenant-api.md
-  - 📐 System design & phỏng vấn:
-      - System design: 11-system-design.md
-      - Behavioral interview: 12-behavioral-interview.md
-      - Mock interview: 13-mock-interview.md
+  - 💬 Interview:
+      - 📏 Tiêu chuẩn interview: interview/00-interview-standards.md
+      - 👤 Behavioral:
+          - Behavioral interview: interview/01-behavioral-interview.md
+      - 👥 People & delivery leadership:
+          - Team Leader interview: interview/02-team-leader-interview.md
+          - Project Manager playbook: interview/04-project-manager-playbook.md
+      - 📦 Product:
+          - Product Manager interview: interview/03-product-manager-interview.md
+      - 🧠 Technical interview theo role:
+          - Mock interview hub: 13-mock-interview.md
+          - Senior technical core: interview/06-senior-technical-mock.md
+          - Senior production & reliability: interview/07-senior-production-mock.md
+          - Tech Lead mock interview: interview/08-tech-lead-mock.md
+          - Team Leader technical: interview/09-team-leader-technical.md
+          - Project Manager technical: interview/10-project-manager-technical.md
+  - 🏛️ System design:
+      - System architecture interview: interview/05-system-architecture-interview.md
+      - Playbook 30 phút: 11-system-design.md
+      - Commerce & money:
+          - Hệ thống đặt hàng: system-design/01-ordering-system.md
+          - Hệ thống thanh toán: system-design/02-payment-system.md
+          - Chống tạo đơn trùng: system-design/11-duplicate-order-prevention.md
+      - Content & communication:
+          - URL shortener: system-design/03-url-shortener.md
+          - Upload và xử lý video: system-design/04-video-upload-processing.md
+          - Notification system: system-design/05-notification-system.md
+          - Gửi email hàng loạt: system-design/08-bulk-email.md
+      - Productivity & data:
+          - Task management: system-design/06-task-management.md
+          - Import CSV lớn: system-design/07-large-csv-import.md
+          - API chịu tải cao: system-design/10-high-throughput-api.md
+      - Operations & isolation:
+          - Monitoring log và Chatwork: system-design/09-monitoring-chatwork.md
+          - Multi-tenant RBAC: system-design/12-multi-tenant-rbac.md
+      - Laravel implementation reference: system-design/laravel-official-references.md
   - 📅 Lộ trình:
       - Lộ trình 8 tuần: 14-study-plan.md
       - Capstone 30 ngày: 15-capstone.md

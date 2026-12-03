@@ -1,33 +1,34 @@
-# 🎤 Behavioral interview
+# 🎤 Interview tracks
 
-## STAR+
+Nội dung interview đã được tách theo vai trò để dễ học, dễ luyện và dễ đánh giá. Các tiêu
+chuẩn chung nằm riêng trong [Interview standards](interview/00-interview-standards.md).
 
-```text
-Situation → Task → Action → Result → Learning
-```
+## Chọn track
 
-Chuẩn bị sáu câu chuyện: production bug, tối ưu hiệu năng, bất đồng code review, requirement mơ hồ, release incident và cải tiến team.
+- [Behavioral interview — nền tảng](interview/01-behavioral-interview.md): ownership, failure,
+  communication và learning.
+- [Team Leader interview](interview/02-team-leader-interview.md): people leadership, delegation,
+  conflict, team health và delivery.
+- [Product Manager interview](interview/03-product-manager-interview.md): problem discovery,
+  roadmap, product value, risk và stakeholder.
+- [Project Manager playbook](interview/04-project-manager-playbook.md): scope, timeline, dependency,
+  risk và delivery governance.
+- [Team Leader technical](interview/09-team-leader-technical.md): technical judgement, quality,
+  architecture và reliability khi dẫn team.
+- [Project Manager technical](interview/10-project-manager-technical.md): NFR, estimate, dependency,
+  release và technical risk.
+- [Senior PHP/Laravel mock interview](13-mock-interview.md): technical, production và Tech Lead.
+- [System architecture interview](interview/05-system-architecture-interview.md): architecture
+  reasoning, authority, failure, scale và operability.
+- [System design playbook](11-system-design.md): luyện thiết kế hệ thống trong 30 phút.
 
-Nêu impact bằng số liệu nếu có; không đổ lỗi, hãy mô tả quyết định và bài học.
+## Cách dùng
 
-## Cấu trúc một câu chuyện mạnh
+1. Đọc [Interview standards](interview/00-interview-standards.md) trước.
+2. Chọn đúng role và luyện từng câu ở trạng thái collapse.
+3. Trả lời bằng story thật, sau đó tự chấm theo evidence card.
+4. Dùng follow-up để kiểm tra chiều sâu, không học thuộc câu chữ.
 
-| Phần | Nên có |
-|---|---|
-| Situation | hệ thống, quy mô, mức độ ảnh hưởng |
-| Task | trách nhiệm cá nhân và constraint |
-| Action | 2–3 quyết định, lý do và trade-off |
-| Result | metric trước/sau, impact tới user/team |
-| Learning | điều thay đổi trong process hoặc design |
-
-Dùng “I” cho phần mình thực sự làm và “we” cho kết quả của team. Nếu không có
-metric production, nói rõ proxy đã đo và giới hạn; không bịa số liệu.
-
-## Câu hỏi đào sâu
-
-- Vì sao chọn giải pháp đó thay vì giải pháp đơn giản hơn?
-- Điều gì đã sai trong lần đầu?
-- Bạn thuyết phục người bất đồng bằng evidence nào?
-- Nếu làm lại với gấp đôi traffic, bạn đổi gì?
-- Làm sao biết fix không tạo regression?
-
+Mỗi track nên được luyện độc lập; một người có thể mạnh kỹ thuật nhưng chưa có evidence về
+people leadership hoặc product judgement. Đừng dùng một câu trả lời tốt ở role này để suy ra
+năng lực ở role khác.
