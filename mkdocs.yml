@@ -1,0 +1,113 @@
+site_name: Web Engineering Interview Handbook
+site_description: Handbook ôn luyện tư duy, database, business logic, Laravel, system design và AI engineering.
+site_author: TuanTQ
+site_url: https://tqt97.github.io/web-engineering-handbook/
+repo_name: tqt97/web-engineering-handbook
+repo_url: https://github.com/tqt97/web-engineering-handbook
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: vi
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Chuyển sang dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Chuyển sang light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang: vi
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist
+  - pymdownx.tilde
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/tqt97
+      name: GitHub của TuanTQ
+
+copyright: "© TuanTQ"
+
+nav:
+  - 🏠 Trang chủ: index.md
+  - 🧭 Roadmap:
+      - Tổng quan handbook: 00-handbook.md
+  - 🧠 Tư duy & nền tảng:
+      - Khung tư duy phỏng vấn: 01-thinking-framework.md
+      - PHP chuyên sâu: 02-php-internals.md
+      - Laravel internals: 03-laravel-internals.md
+  - 🗄️ Database & business:
+      - Database và concurrency: 04-database-concurrency.md
+      - Business logic & API: 05-business-logic-api.md
+      - Queue, cache & reliability: 06-queue-cache-reliability.md
+  - 🛡️ Chất lượng hệ thống:
+      - Security: 07-security.md
+      - Testing & debugging: 08-testing-debugging.md
+      - Production engineering: 09-production-engineering.md
+  - 🤖 AI engineering:
+      - AI trong web system: 10-ai-engineering.md
+  - 🧩 Project cases:
+      - Cách phân tích project: project-cases/00-case-method.md
+      - Order & payment: project-cases/01-order-payment.md
+      - CSV import: project-cases/02-csv-import.md
+      - Knowledge base & AI search: project-cases/03-knowledge-ai-search.md
+      - Monitoring assistant: project-cases/04-monitoring-assistant.md
+  - 📐 System design & phỏng vấn:
+      - System design: 11-system-design.md
+      - Behavioral interview: 12-behavioral-interview.md
+      - Mock interview: 13-mock-interview.md
+  - 📅 Lộ trình:
+      - Lộ trình 8 tuần: 14-study-plan.md
+      - Capstone 30 ngày: 15-capstone.md
+
