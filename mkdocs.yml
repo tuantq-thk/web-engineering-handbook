@@ -169,16 +169,18 @@ nav:
               - Verification lab: laravel-internals/17-verification-lab.md
               - Runnable labs: laravel-internals/21-labs.md
   - 🗄️ Database & business:
-      - Database và concurrency: 04-database-concurrency.md
-      - Zero-downtime database migration: 04-database-migrations.md
-      - Distributed consistency & outbox: 04-distributed-consistency.md
-      - Database performance & query tuning: 04-database-performance.md
-      - Database reliability & disaster recovery: 04-database-reliability.md
-      - Database modeling & schema design: 04-database-modeling.md
-      - Database security & privacy: 04-database-security-privacy.md
-      - Database testing & correctness lab: 04-database-testing.md
-      - Business logic & API: 05-business-logic-api.md
-      - Queue, cache & reliability: 06-queue-cache-reliability.md
+      - 🧱 Database foundations:
+          - Database và concurrency: 04-database-concurrency.md
+          - Database modeling & schema design: 04-database-modeling.md
+          - Database performance & query tuning: 04-database-performance.md
+          - Database testing & correctness lab: 04-database-testing.md
+          - Database security & privacy: 04-database-security-privacy.md
+          - Database reliability & disaster recovery: 04-database-reliability.md
+          - Zero-downtime database migration: 04-database-migrations.md
+      - 🔁 Consistency & application:
+          - Distributed consistency & outbox: 04-distributed-consistency.md
+          - Business logic & API: 05-business-logic-api.md
+          - Queue, cache & reliability: 06-queue-cache-reliability.md
   - 🛡️ Chất lượng hệ thống:
       - Security: 07-security.md
       - Testing & debugging: 08-testing-debugging.md

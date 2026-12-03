@@ -1,10 +1,10 @@
 # 🗄️ Database và concurrency
 
-## Nguyên tắc
+## 0. Mental model
 
 Database không chỉ là nơi lưu dữ liệu; nó là lớp bảo vệ invariant cuối cùng.
 
-## Case tồn kho
+## 0.1 Case atomic inventory
 
 ```sql
 UPDATE products
@@ -18,7 +18,7 @@ Sau đó kiểm tra affected rows. Đây là một cách atomic update; với fl
 không tồn tại theo contract. Không đọc `stock` trước rồi mới quyết định trừ, vì
 khoảng giữa hai câu lệnh tạo race condition.
 
-## Chọn cơ chế theo invariant
+## 0.2 Chọn cơ chế theo invariant
 
 | Tình huống | Cơ chế | Rủi ro còn lại |
 |---|---|---|
@@ -31,7 +31,7 @@ khoảng giữa hai câu lệnh tạo race condition.
 Transaction chỉ tạo boundary atomic theo isolation level; nó không làm API ngoài
 thành transactional và không ngăn mọi race nếu câu lệnh/lock sai.
 
-## Deadlock và test concurrency
+## 0.3 Deadlock và test concurrency
 
 Giữ transaction ngắn, truy cập nhiều bảng theo cùng thứ tự và index đúng predicate.
 Deadlock có thể retry hữu hạn với backoff nếu operation idempotent; phải log để
@@ -41,7 +41,7 @@ Tạo hai worker cùng mua quantity cuối cùng. Oracle: tổng quantity bán k
 stock, chỉ một request thành công, rollback không để lại movement mồ côi. Chạy
 thêm case duplicate key, deadlock và hai transaction đọc khác nhau.
 
-## Cần luyện
+## 0.4 Phạm vi cần luyện
 
 - Index theo access pattern.
 - `EXPLAIN`.
@@ -51,7 +51,7 @@ thêm case duplicate key, deadlock và hai transaction đọc khác nhau.
 - Unique constraint.
 - Cursor pagination.
 
-## Câu hỏi sâu
+## 0.5 Câu hỏi khởi động
 
 - Transaction có tự chống race condition không?
 - Lock giữ trong phạm vi nào?
