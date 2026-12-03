@@ -32,8 +32,8 @@ thất bại thì mới chỉ có familiarity, chưa có engineering evidence.
 | Năng lực | Câu hỏi trung tâm | Bài nền | Project áp dụng |
 |---|---|---|---|
 | Tư duy | Làm sao biến câu hỏi mơ hồ thành contract? | [Khung tư duy](01-thinking-framework.md) | Tất cả case |
-| PHP runtime | Dữ liệu và worker tiêu tốn tài nguyên ở đâu? | [PHP internals](02-php-internals.md) | CSV import |
-| Laravel | Request và side effect đi qua boundary nào? | [Laravel internals](03-laravel-internals.md) | Order, task |
+| PHP runtime | Dữ liệu và worker tiêu tốn tài nguyên ở đâu? | [PHP](02-php-internals.md) | CSV import |
+| Laravel | Request và side effect đi qua boundary nào? | [Laravel](03-laravel-internals.md) | Order, task |
 | Data correctness | Invariant được bảo vệ ở đâu? | [Database & concurrency](04-database-concurrency.md) | Order, payment |
 | Business API | Retry/duplicate chuyển thành state nào? | [Business logic & API](05-business-logic-api.md) | Order, payment |
 | Reliability | Dependency lỗi thì user và worker ra sao? | [Queue & cache](06-queue-cache-reliability.md) | CSV, notification |
@@ -58,7 +58,7 @@ Mục tiêu là chứng minh correctness dưới concurrency và external failur
 
 Mục tiêu là xử lý dữ liệu lớn, bounded memory, resume và retry không duplicate.
 
-1. [PHP internals](02-php-internals.md)
+1. [PHP](02-php-internals.md)
 2. [Queue & cache reliability](06-queue-cache-reliability.md)
 3. [Testing & debugging](08-testing-debugging.md)
 4. [CSV import case](project-cases/02-csv-import.md)

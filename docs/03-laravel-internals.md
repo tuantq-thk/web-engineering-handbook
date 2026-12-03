@@ -1,6 +1,6 @@
-# 🟠 Laravel internals: bản đồ các cơ chế
+# 🟠 Laravel: bản đồ các cơ chế
 
-Đây là index của cụm bài Laravel internals. Mỗi bài tập trung vào một cơ chế,
+Đây là index của cụm bài Laravel. Mỗi bài tập trung vào một cơ chế,
 đi từ mental model đến sample, failure mode, verification và tips production.
 
 ## Request path tổng quát
@@ -19,6 +19,7 @@ transaction kết thúc lúc nào, và side effect có thể chạy lại không
 
 | # | Bài | Câu hỏi trung tâm |
 |---|---|---|
+| — | [Best practices](laravel-internals/00-best-practices.md) | Chọn Laravel practice đúng theo boundary, driver và failure thế nào? |
 | 0 | [Version baseline](laravel-internals/00-version-baseline.md) | Sample này áp dụng cho runtime/version nào? |
 | 1 | [Mental model](laravel-internals/01-mental-model.md) | Laravel composition graph hoạt động thế nào? |
 | 2 | [Container & binding](laravel-internals/03-container-binding.md) | Object được tạo và thay thế ra sao? |

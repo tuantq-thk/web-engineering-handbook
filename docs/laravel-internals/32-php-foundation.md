@@ -1,6 +1,6 @@
 # PHP foundation hỗ trợ Laravel
 
-## Vì sao thuộc Laravel internals?
+## Vì sao thuộc Laravel?
 
 Container, route binding, config và queue đều dựa trên PHP type system, Composer,
 closure, reflection, attributes và serialization. Không hiểu nền PHP thì dễ gán

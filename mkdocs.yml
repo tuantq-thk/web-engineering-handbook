@@ -85,48 +85,81 @@ nav:
       - Tổng quan handbook: 00-handbook.md
   - 🧠 Tư duy & nền tảng:
       - Khung tư duy phỏng vấn: 01-thinking-framework.md
-      - PHP chuyên sâu: 02-php-internals.md
-      - Laravel internals:
+      - PHP:
+          - Bản đồ PHP: 02-php-internals.md
+          - Best practices: php-internals/00-best-practices.md
+          - 01 · Foundation & runtime:
+              - Process/runtime/memory: php-internals/01-runtime-process-memory.md
+              - Memory/COW/GC: php-internals/02-memory-cow-gc.md
+              - Types/coercion/enums: php-internals/03-types-coercion-enums.md
+              - Object model: php-internals/04-object-model.md
+          - 02 · Callable & execution:
+              - Closures/generators/fibers: php-internals/05-closures-generators-fibers.md
+              - Errors/exceptions: php-internals/06-errors-exceptions.md
+          - 03 · Metadata & dependencies:
+              - Reflection/attributes: php-internals/07-reflection-attributes.md
+              - Composer/autoload: php-internals/08-composer-autoload.md
+          - 04 · Data & I/O:
+              - Serialization/security: php-internals/09-serialization-security.md
+              - Streams/files/CSV: php-internals/10-streams-io-csv.md
+          - 05 · Performance & quality:
+              - OPcache/performance: php-internals/11-opcache-performance.md
+              - Testing/debugging: php-internals/12-testing-debugging.md
+          - 06 · Domain & platform boundaries:
+              - DateTime/timezone: php-internals/13-datetime-timezones.md
+              - SPL/iterators/data structures: php-internals/14-spl-data-structures.md
+              - Text/regex/JSON: php-internals/15-text-regex-json.md
+              - Crypto/passwords/secrets: php-internals/16-security-crypto-passwords.md
+              - PDO/database boundary: php-internals/17-pdo-database-boundary.md
+              - Signals/processes/concurrency: php-internals/18-process-signals-concurrency.md
+      - Laravel:
           - Bản đồ cơ chế: 03-laravel-internals.md
-          - Version baseline: laravel-internals/00-version-baseline.md
-          - Mental model: laravel-internals/01-mental-model.md
-          - Container & binding: laravel-internals/03-container-binding.md
-          - Service providers: laravel-internals/04-service-providers.md
-          - Request lifecycle: laravel-internals/02-request-lifecycle.md
-          - Facades: laravel-internals/05-facades.md
-          - Middleware: laravel-internals/06-middleware.md
-          - Route model binding: laravel-internals/07-route-binding.md
-          - Form Requests: laravel-internals/08-form-requests.md
-          - Eloquent relationships: laravel-internals/09-eloquent-relationships.md
-          - Dirty checking: laravel-internals/10-dirty-persistence.md
-          - Events & listeners: laravel-internals/11-events-listeners.md
-          - Jobs & retry: laravel-internals/12-jobs-retry.md
-          - Cache & locks: laravel-internals/13-cache-locks.md
-          - Scheduler: laravel-internals/14-scheduler.md
-          - Notifications: laravel-internals/15-notifications.md
-          - Application caches: laravel-internals/16-application-caches.md
-          - Runtime FPM/worker/Octane: laravel-internals/18-runtime.md
-          - Transactions: laravel-internals/19-transactions.md
-          - Exceptions: laravel-internals/20-exceptions.md
-          - Verification lab: laravel-internals/17-verification-lab.md
-          - Runnable labs: laravel-internals/21-labs.md
-          - Auth boundaries: laravel-internals/22-auth-and-boundaries.md
-          - API contracts & HTTP state: laravel-internals/23-api-contracts-http-state.md
-          - Advanced database: laravel-internals/24-advanced-database.md
-          - External resilience & webhooks: laravel-internals/25-external-resilience-webhooks.md
-          - Search/index consistency: laravel-internals/26-search-indexing.md
-          - Operations/performance/release: laravel-internals/27-operations-performance-deployment.md
-          - Queue orchestration & observers: laravel-internals/28-queue-orchestration-observers.md
-          - Extensibility & packages: laravel-internals/29-extensibility-packages.md
-          - Storage/mail/realtime: laravel-internals/30-storage-mail-realtime.md
-          - Data lifecycle & upgrades: laravel-internals/31-data-lifecycle-upgrade.md
-          - PHP foundation: laravel-internals/32-php-foundation.md
-          - First-party package map: laravel-internals/33-first-party-package-map.md
-          - Runtime helpers & diagnostics: laravel-internals/34-runtime-helpers-diagnostics.md
-          - Multi-tenancy & isolation: laravel-internals/35-multi-tenancy-isolation.md
-          - Reliable workflows & outbox: laravel-internals/36-reliable-workflows-outbox.md
-          - Security threat modeling: laravel-internals/37-security-threat-modeling.md
-          - Bootstrap, tooling & frontend: laravel-internals/38-bootstrap-tooling-frontend.md
+          - Best practices: laravel-internals/00-best-practices.md
+          - 01 · Foundation & lifecycle:
+              - Version baseline: laravel-internals/00-version-baseline.md
+              - Mental model: laravel-internals/01-mental-model.md
+              - Request lifecycle: laravel-internals/02-request-lifecycle.md
+              - Runtime FPM/worker/Octane: laravel-internals/18-runtime.md
+              - PHP foundation: laravel-internals/32-php-foundation.md
+              - Bootstrap, tooling & frontend: laravel-internals/38-bootstrap-tooling-frontend.md
+          - 02 · Container & HTTP:
+              - Container & binding: laravel-internals/03-container-binding.md
+              - Service providers: laravel-internals/04-service-providers.md
+              - Facades: laravel-internals/05-facades.md
+              - Middleware: laravel-internals/06-middleware.md
+              - Route model binding: laravel-internals/07-route-binding.md
+              - Form Requests: laravel-internals/08-form-requests.md
+              - Auth boundaries: laravel-internals/22-auth-and-boundaries.md
+              - API contracts & HTTP state: laravel-internals/23-api-contracts-http-state.md
+          - 03 · Eloquent & database:
+              - Eloquent relationships: laravel-internals/09-eloquent-relationships.md
+              - Dirty checking: laravel-internals/10-dirty-persistence.md
+              - Transactions: laravel-internals/19-transactions.md
+              - Advanced database: laravel-internals/24-advanced-database.md
+              - Multi-tenancy & isolation: laravel-internals/35-multi-tenancy-isolation.md
+              - Data lifecycle & upgrades: laravel-internals/31-data-lifecycle-upgrade.md
+          - 04 · Events, queues & consistency:
+              - Events & listeners: laravel-internals/11-events-listeners.md
+              - Jobs & retry: laravel-internals/12-jobs-retry.md
+              - Queue orchestration & observers: laravel-internals/28-queue-orchestration-observers.md
+              - Reliable workflows & outbox: laravel-internals/36-reliable-workflows-outbox.md
+              - Notifications: laravel-internals/15-notifications.md
+              - Storage/mail/realtime: laravel-internals/30-storage-mail-realtime.md
+          - 05 · Cache, scheduling & operations:
+              - Cache & locks: laravel-internals/13-cache-locks.md
+              - Scheduler: laravel-internals/14-scheduler.md
+              - Application caches: laravel-internals/16-application-caches.md
+              - Runtime helpers & diagnostics: laravel-internals/34-runtime-helpers-diagnostics.md
+              - Search/index consistency: laravel-internals/26-search-indexing.md
+              - Operations/performance/release: laravel-internals/27-operations-performance-deployment.md
+              - External resilience & webhooks: laravel-internals/25-external-resilience-webhooks.md
+          - 06 · Extensibility, security & verification:
+              - Extensibility & packages: laravel-internals/29-extensibility-packages.md
+              - First-party package map: laravel-internals/33-first-party-package-map.md
+              - Security threat modeling: laravel-internals/37-security-threat-modeling.md
+              - Exceptions: laravel-internals/20-exceptions.md
+              - Verification lab: laravel-internals/17-verification-lab.md
+              - Runnable labs: laravel-internals/21-labs.md
   - 🗄️ Database & business:
       - Database và concurrency: 04-database-concurrency.md
       - Business logic & API: 05-business-logic-api.md

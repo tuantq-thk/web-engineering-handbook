@@ -1,7 +1,7 @@
 # 📥 Project case: CSV import & data quality platform
 
 Case này luyện bounded memory, batch processing, resumability và data quality.
-Đọc [PHP internals](../02-php-internals.md), [Queue & cache reliability](../06-queue-cache-reliability.md)
+Đọc [PHP](../02-php-internals.md), [Queue & cache reliability](../06-queue-cache-reliability.md)
 và [Testing & debugging](../08-testing-debugging.md) trước.
 
 ## 1. Scope và contract
