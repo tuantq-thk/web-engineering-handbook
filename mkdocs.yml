@@ -1,9 +1,9 @@
 site_name: Web Engineering Interview Handbook
 site_description: Handbook ôn luyện tư duy, database, business logic, Laravel, system design và AI engineering.
 site_author: TuanTQ
-site_url: https://tqt97.github.io/web-engineering-handbook/
-repo_name: tqt97/web-engineering-handbook
-repo_url: https://github.com/tqt97/web-engineering-handbook
+site_url: https://tuantq-thk.github.io/web-engineering-handbook/
+repo_name: tuantq-thk/web-engineering-handbook
+repo_url: https://github.com/tuantq-thk/web-engineering-handbook
 edit_uri: edit/main/docs/
 
 theme:
@@ -103,6 +103,10 @@ nav:
       - CSV import: project-cases/02-csv-import.md
       - Knowledge base & AI search: project-cases/03-knowledge-ai-search.md
       - Monitoring assistant: project-cases/04-monitoring-assistant.md
+      - Task management: project-cases/05-task-management.md
+      - Notification platform: project-cases/06-notification-platform.md
+      - URL shortener: project-cases/07-url-shortener.md
+      - Multi-tenant API: project-cases/08-multi-tenant-api.md
   - 📐 System design & phỏng vấn:
       - System design: 11-system-design.md
       - Behavioral interview: 12-behavioral-interview.md
